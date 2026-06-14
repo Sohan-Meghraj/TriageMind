@@ -8,6 +8,8 @@ Built for the **Microsoft Agents League @ AI Skills Fest** — **Reasoning Agent
 
 Most "AI support bots" either lie confidently or punt everything to a human. TriageMind does neither: it **resolves the routine, asks for proof when money's at stake, escalates the hard cases with a full briefing, and is honest about what it doesn't know**.
 
+> **Status (honest note).** The full 6-step pipeline, 3-route decisioning, guardrails (incl. prompt-injection defense), citations, eval harness, and glass-box UI all run **end-to-end today on a deterministic reasoning engine**. The **Microsoft Foundry Agent Service** integration — File Search + function tools via `@azure/ai-agents` — is **scaffolded and ready to connect** ([src/lib/azure.ts](src/lib/azure.ts), `npm run smoke`); it isn't live in this build yet because Azure access wasn't available in time. The architecture below is the target design the code is built against.
+
 ---
 
 ## How it works — 6 visible reasoning steps
@@ -42,7 +44,7 @@ Every complaint runs through six steps, each streamed live to a glass-box UI:
 
 ![Architecture diagram](docs/architecture.png)
 
-The agent core runs on **Microsoft Foundry — Agent Service**: `gpt-4o-mini`, File Search for grounding, and function tools. A Next.js route streams each reasoning step to the browser over SSE; a guardrail validator and prompt-injection guard wrap the agent.
+The agent core is built for **Microsoft Foundry — Agent Service** (`gpt-4o-mini`, File Search for grounding, function tools) — the client is scaffolded and ready to connect. A Next.js route streams each reasoning step to the browser over SSE; a guardrail validator and prompt-injection guard wrap the agent. *Today the pipeline runs on a deterministic engine pending live Foundry access.*
 
 ## Evaluation
 
@@ -56,7 +58,7 @@ Runs every labeled complaint in [`eval/testset.json`](eval/testset.json) (27 cas
 
 ## Tech stack
 
-- **Agent core:** Microsoft Foundry Agent Service (`@azure/ai-agents`, `@azure/ai-projects`) — File Search + function tools
+- **Agent core:** built for Microsoft Foundry Agent Service (`@azure/ai-agents`, `@azure/ai-projects`) — File Search + function tools (scaffolded; deterministic engine in this build)
 - **Model:** `gpt-4o-mini` (dev) → `gpt-4o` (demo)
 - **App:** Next.js 16 (App Router) + React 19 + Tailwind v4 + shadcn/ui
 - **Streaming:** SSE from a Next.js route → animated glass-box UI
