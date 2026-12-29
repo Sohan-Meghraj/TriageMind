@@ -135,7 +135,7 @@ export default function Home() {
           <div className="text-center lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground">
               <span className="size-1.5 rounded-full bg-emerald-500" />
-              Built on Azure AI Foundry · Microsoft Agents League
+              Prototype · Microsoft Agents League
             </span>
 
             <h1 className="mt-6 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
@@ -333,7 +333,7 @@ export default function Home() {
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <Cpu className="size-4" />
-              Built on Azure AI Foundry
+              Designed for Azure AI Foundry · not connected yet
             </span>
             <h2 className="mt-3 text-2xl font-bold tracking-tight">
               Real agent infrastructure, not a wrapper
